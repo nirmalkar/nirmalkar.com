@@ -47,14 +47,14 @@ h3 {
 h1,
 h2,
 h3 {
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  letter-spacing: -0.022em;
 }
 
 h1 {
   font-size: var(--h1);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
   text-wrap: balance;
 }
 
@@ -84,6 +84,34 @@ textarea {
   &:focus-visible {
     outline: 3px solid var(--pink);
     outline-offset: 3px;
+  }
+}
+
+// Very large windows show the whole page bigger, in the same proportions,
+// instead of leaving it small in the middle. Heights based on the window are
+// divided by --zoom, because zoom enlarges those too. The height limits keep
+// wide but short screens from being enlarged too much.
+@supports (zoom: 1) {
+  @media (min-width: 2200px) {
+    :root {
+      --zoom: 1.3333;
+    }
+  }
+
+  @media (min-width: 3200px) and (min-height: 1700px) {
+    :root {
+      --zoom: 2;
+    }
+  }
+
+  @media (min-width: 4800px) and (min-height: 2300px) {
+    :root {
+      --zoom: 2.6667;
+    }
+  }
+
+  body {
+    zoom: var(--zoom);
   }
 }
 
@@ -162,7 +190,7 @@ textarea {
 
   &__heading {
     font-size: var(--h2);
-    line-height: 1.05;
+    line-height: 1.15;
     text-wrap: balance;
   }
 

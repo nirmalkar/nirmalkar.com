@@ -12,6 +12,7 @@ import ProjectGrid from '../components/ProjectGrid';
 import Seo from '../components/Seo';
 import Skills from '../components/Skills';
 import type { HomePage, Job, Project, SkillGroup } from '../types/content';
+import { withPortraitSizes } from '../utils/portrait';
 
 interface Data {
   home: HomePage;
@@ -52,7 +53,8 @@ export default IndexPage;
 export const Head: FC<HeadProps<Data>> = ({ data: { home } }) => {
   // The first source is the smallest format, and browsers that can't show it
   // skip the preload.
-  const photo = home.portrait.gatsbyImage.images.sources?.[0];
+  const photo = withPortraitSizes(home.portrait.gatsbyImage).images
+    .sources?.[0];
   return (
     <>
       <Seo title={home.metaTitle} description={home.metaDescription} path="/" />
@@ -91,9 +93,9 @@ export const query = graphql`
         description
         gatsbyImage(
           layout: CONSTRAINED
-          width: 460
-          height: 460
-          sizes: "(max-width: 720px) 136px, 400px"
+          width: 540
+          height: 540
+          outputPixelDensities: [0.25, 0.5, 1, 1.85]
           placeholder: BLURRED
         )
       }
