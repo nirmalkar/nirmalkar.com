@@ -93,6 +93,7 @@ export const query = graphql`
           layout: CONSTRAINED
           width: 460
           height: 460
+          sizes: "(max-width: 720px) 136px, 400px"
           placeholder: BLURRED
         )
       }
@@ -145,7 +146,6 @@ export const query = graphql`
           shortName
         }
         usedAt
-        highlighted
       }
     }
   }

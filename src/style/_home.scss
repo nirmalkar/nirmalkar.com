@@ -2,31 +2,27 @@
 
 .hero {
   display: flex;
-  min-height: 780px;
   box-sizing: border-box;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 56px 96px;
-  padding: var(--space-intro) 0 var(--space-after-intro);
+  gap: 56px;
+  padding: 64px 0 104px;
   scroll-margin-top: 90px;
 
   &__text {
     display: flex;
     min-width: 0;
-    flex: 1 1 540px;
+    flex: 1 1 0;
     flex-direction: column;
-    gap: 40px;
+    gap: 28px;
   }
 
   &__heading {
-    font-size: clamp(44px, 6.6vw, 82px);
     text-wrap: wrap;
     white-space: pre-line;
   }
 
   .lead {
-    max-width: 600px;
-    font-size: 21px;
+    max-width: 520px;
   }
 
   &__links {
@@ -37,47 +33,50 @@
   }
 
   &__portrait {
-    width: 100%;
-    min-width: 0;
-    max-width: 420px;
-    flex: 1 1 320px;
-    border-radius: 56px;
+    width: 38%;
+    max-width: 340px;
+    flex: 0 0 38%;
+    border-radius: 24px;
     // Keeps the rounded corners while the image fades in.
     isolation: isolate;
   }
 
-  @include tablet {
-    min-height: 0;
-    flex-wrap: nowrap;
-    gap: 56px;
+  // Fills the window under the header, so projects start below the fold.
+  @include desktop {
+    min-height: clamp(520px, calc(100vh - 78px), 940px);
+    min-height: clamp(520px, calc(100svh - 78px), 940px);
+    gap: 80px;
+    padding: 40px 0 56px;
 
-    &__text {
-      flex: 1 1 0;
-    }
-
-    .lead {
-      font-size: 19px;
+    &__heading {
+      max-width: 13.5em;
+      text-wrap: balance;
     }
 
     &__portrait {
-      width: 38%;
-      flex: 0 0 38%;
-      border-radius: 44px;
+      width: clamp(340px, 30vw, 400px);
+      max-width: none;
+      flex: none;
+      border-radius: 28px;
     }
   }
 
   @include phone {
-    min-height: 0;
-    gap: 56px;
+    min-height: calc(100vh - 62px);
+    min-height: calc(100svh - 62px);
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 28px;
+    padding: 28px 0 56px;
     scroll-margin-top: 76px;
 
     &__text {
       flex-basis: 100%;
-      gap: 32px;
+      gap: 24px;
     }
 
-    .lead {
-      font-size: 19px;
+    &__heading {
+      text-wrap: balance;
     }
 
     &__links {
@@ -90,14 +89,9 @@
     }
 
     &__portrait {
-      max-width: none;
-      flex-basis: 100%;
-      aspect-ratio: 5 / 4;
-      border-radius: 36px;
-
-      img {
-        object-position: 50% 30%;
-      }
+      width: 136px;
+      flex: none;
+      order: -1;
     }
   }
 }
@@ -105,8 +99,12 @@
 .projects {
   display: flex;
   flex-direction: column;
-  gap: 88px;
+  gap: 48px;
   scroll-margin-top: 104px;
+
+  &__heading {
+    display: none;
+  }
 
   &__featured {
     display: grid;
@@ -117,14 +115,8 @@
   &__rest {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
-    gap: 64px 40px;
-    padding: 0 48px;
-  }
-
-  @include tablet {
-    &__rest {
-      padding: 0 12px;
-    }
+    gap: 40px;
+    padding: 0 12px;
   }
 
   @include phone {
@@ -140,15 +132,28 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
-
-        h3 {
-          font-size: 18px;
-        }
-
-        p {
-          font-size: 16px;
-        }
       }
+    }
+  }
+
+  @include desktop {
+    gap: 32px;
+    padding-top: 40px;
+    scroll-margin-top: 78px;
+
+    &__heading {
+      display: block;
+    }
+
+    &__rest {
+      gap: 36px 40px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 12px 4px 0;
+    }
+
+    // Slightly closer together than on the case study pages.
+    & ~ .section {
+      padding-top: 112px;
     }
   }
 }
@@ -156,7 +161,7 @@
 .project {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
 
   &__text {
     display: flex;
@@ -167,69 +172,60 @@
 
   h2,
   h3 {
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.015em;
     line-height: 1.2;
   }
 
   h2 {
-    font-size: 32px;
+    font-size: var(--h3);
   }
 
   h3 {
-    font-size: 20px;
+    font-size: var(--text);
   }
 
   p {
     color: var(--muted);
-    font-size: 17px;
+    font-size: var(--small);
     line-height: 1.4;
   }
 
-  .text-link {
-    align-self: flex-start;
-    white-space: nowrap;
-  }
-
+  // The link sits under the text, and beside it on wide screens.
   &--card {
+    --colour: var(--tint-violet);
+
+    display: grid;
     box-sizing: border-box;
-    gap: 28px;
-    padding: 48px;
-    border-radius: 40px;
-    background: var(--card);
+    align-content: start;
+    gap: 2px 16px;
+    grid-template-columns: auto 1fr;
+    padding: 22px 24px;
+    border: 1px solid rgba(var(--colour), var(--edge));
+    border-radius: var(--radius-card);
+    background: rgba(var(--colour), var(--soft));
 
-    @include tablet {
-      gap: 20px;
-      padding: 32px 28px;
+    & + & {
+      --colour: var(--tint-indigo);
+    }
 
-      h2 {
-        font-size: 28px;
-      }
-
-      .project-icon {
-        width: 88px;
-        height: 88px;
-      }
+    .text-link {
+      grid-column: 2;
+      justify-self: start;
+      white-space: nowrap;
     }
 
     @include phone {
-      gap: 20px;
-      padding: 28px 24px;
-      border-radius: 32px;
-
-      h2 {
-        font-size: 26px;
-      }
-
-      .project-icon {
-        width: 84px;
-        height: 84px;
-      }
+      padding: 20px;
     }
 
-    // Leaves room for the link on the smallest phones.
-    @media (max-width: 350px) {
-      gap: 12px;
+    @include desktop {
+      gap: 18px;
+      grid-template-columns: auto 1fr auto;
+      padding: 28px;
+
+      .text-link {
+        grid-column: 3;
+      }
 
       .project-icon {
         width: 64px;
@@ -248,36 +244,61 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 16px;
+    font-size: var(--tiny);
     font-weight: 600;
   }
 
-  &--tint {
-    column-gap: 22px;
-  }
+  &--compact {
+    gap: 8px 16px;
 
-  &--tint &__icon {
-    padding: 2px;
-    border-radius: 12px;
-    background: var(--pill);
+    li {
+      gap: 8px;
+    }
   }
 }
 
 .skills {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: var(--space-cards);
+
+  @include desktop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .skill {
+  --colour: var(--tint-indigo);
+
   display: flex;
   box-sizing: border-box;
-  flex: 1 1 440px;
+  min-width: 0;
   flex-direction: column;
-  gap: 28px;
-  padding: 48px;
-  border-radius: 40px;
-  background: var(--tint);
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+
+  &:nth-child(2) {
+    --colour: var(--tint-pink);
+  }
+
+  &:nth-child(3) {
+    --colour: var(--tint-green);
+  }
+
+  &:nth-child(4) {
+    --colour: var(--tint-violet);
+  }
+
+  &:nth-child(5) {
+    --colour: var(--tint-orange);
+  }
+
+  &:nth-child(6) {
+    --colour: var(--tint-amber);
+  }
 
   &__text {
     display: flex;
@@ -285,50 +306,52 @@
     gap: 6px;
 
     h3 {
-      font-size: 32px;
+      font-size: var(--h3);
+      font-weight: 700;
+      letter-spacing: -0.015em;
       line-height: 1.15;
     }
 
     p {
       color: var(--body);
+      font-size: var(--small);
     }
   }
 
   &__tools {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
 
     li {
-      padding: 7px 16px;
-      border-radius: 20px;
-      background: var(--pill);
-      color: var(--ink);
-      font-size: 17px;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: rgba(var(--colour), calc(var(--soft) + 0.04));
+      font-size: var(--tiny);
       font-weight: 600;
     }
   }
 
+  &__used,
+  &__used-at {
+    margin-top: auto;
+    padding-top: 4px;
+    color: var(--body);
+    font-size: var(--tiny);
+  }
+
   &__used {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 22px;
-    margin-top: auto;
-    padding-top: 12px;
+    flex-direction: column;
+    gap: 10px;
 
-    > span {
-      color: var(--body);
-      font-size: 16px;
+    .project-list {
+      color: var(--ink);
     }
   }
 
   &__used-at {
-    margin-top: auto;
-    padding-top: 12px;
-    color: var(--body);
-    font-size: 16px;
-    line-height: 38px;
+    line-height: 1.5;
     text-wrap: wrap;
 
     strong {
@@ -337,58 +360,12 @@
     }
   }
 
-  &--highlighted {
-    background: var(--indigo);
-    color: var(--white);
-  }
-
-  &--highlighted &__text p,
-  &--highlighted &__used > span {
-    color: var(--white);
-  }
-
-  &--highlighted &__tools li {
-    background: var(--white);
-    color: var(--black);
-  }
-
-  &--highlighted .project-list__icon {
-    background: var(--white);
-  }
-
-  @include tablet {
-    flex-basis: 300px;
-    padding: 36px 32px;
-
-    &__text h3 {
-      font-size: 27px;
-    }
+  @media (min-width: 1041px) and (max-width: 1239px) {
+    padding: 24px;
   }
 
   @include phone {
-    flex-basis: 100%;
-    gap: 24px;
-    padding: 32px 24px;
-    border-radius: 32px;
-
-    &__text h3 {
-      font-size: 25px;
-    }
-
-    &__text p {
-      font-size: 16px;
-    }
-
-    &__tools li {
-      padding: 6px 13px;
-      font-size: 16px;
-    }
-
-    &__used,
-    &__used-at {
-      padding-top: 4px;
-      line-height: 1.5;
-    }
+    padding: 24px 20px;
   }
 }
 
@@ -408,7 +385,7 @@
 
   h2 {
     flex: 1 1 300px;
-    font-size: clamp(38px, 5.2vw, 66px);
+    font-size: var(--h2);
     letter-spacing: -0.04em;
     line-height: 1.02;
   }
@@ -421,33 +398,34 @@
 
     p {
       color: var(--body);
-      font-size: 21px;
+      font-size: var(--lead);
       line-height: 1.5;
     }
   }
 
   &__facts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-    gap: 20px 32px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
     padding-top: 44px;
-    border-top: 2px solid var(--line);
+    border-top: 1px solid var(--line);
   }
 
-  @include tablet {
+  @include desktop {
+    gap: 56px;
+    padding: 112px 0;
+    scroll-margin-top: 78px;
+
     &__facts {
-      gap: 20px;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px 32px;
+      grid-template-columns: repeat(4, auto);
+      justify-content: space-between;
     }
   }
 
   @include phone {
-    gap: 48px;
+    gap: 40px;
     scroll-margin-top: 0;
-
-    &__text p {
-      font-size: 19px;
-    }
 
     &__facts {
       gap: 32px 20px;
@@ -460,9 +438,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 40px;
-  margin-bottom: 160px;
+  margin-bottom: 136px;
   padding: 40px;
-  border-radius: 56px;
+  border-radius: 24px;
   background: var(--indigo);
   scroll-margin-top: 104px;
 
@@ -477,7 +455,7 @@
     color: var(--white);
 
     h2 {
-      font-size: clamp(42px, 5.2vw, 64px);
+      font-size: var(--h2);
       letter-spacing: -0.04em;
       line-height: 1;
       text-wrap: balance;
@@ -487,7 +465,6 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 20px;
     }
 
     p {
@@ -503,11 +480,26 @@
     }
   }
 
+  @include desktop {
+    flex-wrap: nowrap;
+    gap: 64px;
+    margin-bottom: 112px;
+    padding: 56px;
+    border-radius: 28px;
+    scroll-margin-top: 98px;
+
+    &__text {
+      flex: 1 1 0;
+      justify-content: flex-start;
+      gap: 20px;
+      padding: 16px 0 8px;
+    }
+  }
+
   @include phone {
     gap: 20px;
     margin-bottom: 96px;
     padding: 12px;
-    border-radius: 40px;
     scroll-margin-top: 76px;
 
     &__text {
@@ -527,7 +519,7 @@
   align-content: flex-start;
   gap: 28px 20px;
   padding: 44px;
-  border-radius: 32px;
+  border-radius: 20px;
   background: var(--card);
 
   &__field {
@@ -542,7 +534,7 @@
   }
 
   label {
-    font-size: 17px;
+    font-size: var(--small);
     font-weight: 700;
   }
 
@@ -555,7 +547,6 @@
     background: var(--card);
     color: var(--ink);
     font: inherit;
-    font-size: 18px;
 
     &[aria-invalid='true'] {
       border-color: var(--error);
@@ -576,12 +567,11 @@
     height: 60px;
     flex: 1 1 100%;
     border: 0;
-    border-radius: 30px;
+    border-radius: 12px;
     background: var(--button);
     color: var(--button-text);
     cursor: pointer;
     font: inherit;
-    font-size: 19px;
     font-weight: 700;
 
     &[aria-disabled='true'] {
@@ -592,7 +582,7 @@
 
   &__error {
     color: var(--error);
-    font-size: 16px;
+    font-size: var(--small);
     font-weight: 600;
   }
 
@@ -614,11 +604,29 @@
     clip-path: inset(50%);
   }
 
+  @include desktop {
+    flex: 0 0 56%;
+    padding: 40px;
+
+    input,
+    textarea {
+      border-radius: 12px;
+    }
+
+    input {
+      height: 52px;
+    }
+
+    button {
+      height: 54px;
+    }
+  }
+
   @include phone {
     flex-basis: 100%;
     gap: 24px;
     padding: 32px 20px 20px;
-    border-radius: 28px;
+    border-radius: 14px;
 
     textarea {
       height: 132px;

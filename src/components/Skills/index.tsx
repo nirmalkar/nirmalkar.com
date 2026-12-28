@@ -21,10 +21,7 @@ const Skills: FC<Props> = ({ heading, skills }) => (
     <h2 className="section__heading">{heading}</h2>
     <div className="skills">
       {skills.map((skill) => (
-        <article
-          className={`skill${skill.highlighted ? ' skill--highlighted' : ''}`}
-          key={skill.key}
-        >
+        <article className="skill" key={skill.key}>
           <div className="skill__text">
             <h3>{skill.title}</h3>
             <p>{skill.summary}</p>
@@ -37,7 +34,7 @@ const Skills: FC<Props> = ({ heading, skills }) => (
           {skill.projects && (
             <div className="skill__used">
               <span>Used in</span>
-              <ProjectList projects={skill.projects} onTint />
+              <ProjectList projects={skill.projects} compact />
             </div>
           )}
           {skill.usedAt && (

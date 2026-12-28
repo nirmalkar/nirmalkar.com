@@ -4,11 +4,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-heading);
-  padding: 88px 0 var(--space-section);
-
-  h1 {
-    font-size: clamp(42px, 6.6vw, 82px);
-  }
+  padding: 64px 0 var(--space-section);
 
   @include phone {
     padding-top: 48px;
@@ -31,11 +27,10 @@
     height: 46px;
     padding: 0 14px;
     border: 2px solid var(--field);
-    border-radius: 16px;
+    border-radius: 12px;
     background: var(--card);
     color: var(--ink);
     font: inherit;
-    font-size: 17px;
   }
 }
 
@@ -50,6 +45,7 @@
   display: flex;
   overflow: hidden;
   flex-direction: column;
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: var(--card);
 
@@ -62,8 +58,10 @@
   }
 
   h2 {
-    font-size: 26px;
-    line-height: 1.15;
+    font-size: var(--h3);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
   }
 
   // The whole card is clickable, but only the title is announced as a link.
@@ -93,12 +91,13 @@
 
   p {
     color: var(--body);
+    font-size: var(--small);
   }
 
   time {
     margin-top: auto;
     color: var(--muted);
-    font-size: 16px;
+    font-size: var(--small);
   }
 }
 
@@ -108,10 +107,9 @@
   flex-direction: column;
   gap: 28px;
   margin: 0 auto;
-  padding: 88px 0 var(--space-section);
+  padding: 64px 0 var(--space-section);
 
   > h1 {
-    font-size: clamp(36px, 5.2vw, 60px);
     line-height: 1.05;
   }
 
@@ -120,13 +118,13 @@
   }
 
   &__image {
-    border-radius: 36px;
+    border-radius: var(--radius-panel);
     isolation: isolate;
   }
 
   &__body {
     color: var(--strong);
-    font-size: 19px;
+    font-size: var(--lead);
     overflow-wrap: anywhere;
 
     h2,
@@ -134,7 +132,7 @@
     h4 {
       margin: 40px 0 12px;
       color: var(--ink);
-      font-size: 28px;
+      font-size: var(--h2);
       line-height: 1.2;
     }
 
@@ -180,20 +178,16 @@
     flex-direction: column;
     align-items: flex-start;
     padding-top: 24px;
-    border-top: 2px solid var(--line);
+    border-top: 1px solid var(--line);
 
     a {
-      padding: 9px 0;
+      padding: 10px 0;
       line-height: 1.5;
     }
   }
 
   @include phone {
     padding-top: 48px;
-
-    &__image {
-      border-radius: 24px;
-    }
   }
 }
 
@@ -209,7 +203,7 @@
     overflow-x: auto;
     margin: 0;
     padding: 19px 100px 19px 20px;
-    font-size: 16px;
+    font-size: var(--tiny);
     line-height: 1.6;
   }
 
@@ -220,12 +214,12 @@
     height: 44px;
     padding: 0 16px;
     border: 0;
-    border-radius: 22px;
+    border-radius: 10px;
     background: var(--indigo);
     color: var(--white);
     cursor: pointer;
     font: inherit;
-    font-size: 15px;
+    font-size: var(--small);
     font-weight: 600;
   }
 }

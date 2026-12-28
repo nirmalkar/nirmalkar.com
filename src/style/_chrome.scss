@@ -16,7 +16,7 @@
 
   &__name {
     margin-right: auto;
-    font-size: 20px;
+    font-size: var(--text);
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 44px;
@@ -53,6 +53,10 @@
     }
   }
 
+  @include desktop {
+    padding: 16px 0;
+  }
+
   @include phone {
     gap: 0 8px;
     padding: 8px 0;
@@ -75,7 +79,6 @@
       }
 
       .button {
-        border-radius: 26px;
         line-height: 52px;
         text-align: center;
       }
@@ -84,21 +87,13 @@
     &__nav {
       flex-direction: column;
       align-items: stretch;
-      font-size: 20px;
+      // Larger than --text, so the menu is easy to read and tap.
+      font-size: 1.125rem;
     }
 
     &__nav &__link {
       border-bottom: 2px solid var(--line);
       line-height: 52px;
-    }
-  }
-
-  // Keeps both buttons on the first row.
-  @media (max-width: 350px) {
-    column-gap: 4px;
-
-    &__name {
-      font-size: 19px;
     }
   }
 }
@@ -109,7 +104,7 @@
   height: 46px;
   padding: 0;
   border: 0;
-  border-radius: 23px;
+  border-radius: 10px;
   background: var(--tint);
   color: var(--ink);
   cursor: pointer;
@@ -145,18 +140,18 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0 28px;
-    max-width: 1128px;
+    max-width: 1200px;
     box-sizing: content-box;
     margin: 0 auto;
     padding: 48px var(--gutter);
-    font-size: 16px;
+    font-size: var(--tiny);
     line-height: 44px;
 
     &--closing {
       align-items: center;
       gap: 28px 48px;
       padding: 72px var(--gutter);
-      font-size: 18px;
+      font-size: var(--text);
 
       a:not(.button) {
         font-weight: 700;
@@ -193,8 +188,4 @@
   justify-content: center;
   gap: 28px;
   padding: 56px 0;
-
-  h1 {
-    font-size: clamp(42px, 6.6vw, 82px);
-  }
 }
