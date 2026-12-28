@@ -1,6 +1,9 @@
 # Netlify serves nirmalkar.com. Old page redirects are in static/_redirects.
 [build]
-  command = "npm run clean && npm run build"
+  # Gatsby's Netlify adapter restores the last build's files during the build,
+  # after the clean step, and pages whose only change is styling stay old.
+  # Removing its saved copy first makes every build start fresh.
+  command = "rm -rf /opt/build/cache/cwd/.cache /opt/build/cache/cwd/public && npm run clean && npm run build"
   publish = "public"
 
 [build.environment]
