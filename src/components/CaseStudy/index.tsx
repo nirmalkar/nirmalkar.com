@@ -65,7 +65,7 @@ const CaseStudy: FC<Props> = ({ study }) => (
       ))}
     </dl>
 
-    <section className="section section--case">
+    <section className="section">
       <h2 className="section__heading">{study.loopHeading}</h2>
       <ol className="loop">
         {study.loopSteps.items.map((step, index) => (
@@ -87,7 +87,7 @@ const CaseStudy: FC<Props> = ({ study }) => (
       </ol>
     </section>
 
-    <section id="hard" className="section section--case">
+    <section id="hard" className="section">
       <h2 className="section__heading">{study.problemHeading}</h2>
       <div className="problem">
         <div className="problem__text">
@@ -113,7 +113,7 @@ const CaseStudy: FC<Props> = ({ study }) => (
       />
     </section>
 
-    <section className="section section--case section--last">
+    <section className="section section--last">
       <h2 className="section__heading">{study.choicesHeading}</h2>
       <ul className="rows">
         {study.choices.items.map((choice) => (

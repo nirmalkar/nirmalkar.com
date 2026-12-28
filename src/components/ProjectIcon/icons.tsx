@@ -41,7 +41,14 @@ export const icons: Record<string, ReactElement> = {
   ),
   unigy: (
     <>
-      <rect x="8" y="8" width="144" height="144" rx="40" fill="#17171F" />
+      <rect
+        x="8"
+        y="8"
+        width="144"
+        height="144"
+        rx="40"
+        style={{ fill: 'var(--tile)' }}
+      />
       <path
         d="M40 88 V78 A40 40 0 0 1 120 78 V88"
         fill="none"

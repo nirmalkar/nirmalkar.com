@@ -1,21 +1,112 @@
-:root {
-  --page: #f5f3fe;
+@mixin light {
+  --bg: #f5f3fe;
+  --card: #fff;
   --tint: #e6e4f9;
-  --indigo: #625df5;
-  --indigo-deep: #4540cf;
+  --pill: #fff;
   --ink: #17171f;
   --body: #45435a;
-  --body-strong: #33314a;
+  --strong: #33314a;
   --muted: #5a5870;
-  --border: #8a88a3;
-  --rule: #dddaf3;
-  --on-ink: #d5d4e2;
+  --link: #4540cf;
+  --line: #e6e4f9;
+  --field: #8a88a3;
+  --panel: #17171f;
+  --foot: #17171f;
+  --button: #17171f;
+  --button-text: #fff;
+  --tile: #17171f;
+  --error: #b3123f;
+  --sun: none;
+  --moon: block;
+
+  color-scheme: light;
+}
+
+@mixin dark {
+  --bg: #0f0e17;
+  --card: #1b1a28;
+  --tint: #1b1a28;
+  --pill: #2e2c42;
+  --ink: #f4f3fb;
+  --body: #c9c7da;
+  --strong: #dad8e8;
+  --muted: #a6a3bd;
+  --link: #b0acff;
+  --line: #302e45;
+  --field: #77758f;
+  --panel: #1b1a28;
+  --foot: #08070d;
+  --button: #f4f3fb;
+  --button-text: #17171f;
+  --tile: #34324b;
+  --error: #ff9db8;
+  --sun: block;
+  --moon: none;
+
+  color-scheme: dark;
+}
+
+// The same in both modes.
+:root {
+  --indigo: #625df5;
+  --indigo-deep: #4540cf;
   --yellow: #ffc53d;
   --pink: #fe508f;
-  --error: #b3123f;
+  --black: #17171f;
   --white: #fff;
+  --on-black: #d5d4e2;
+
+  // Spacing.
+  --gutter: 24px;
+  --space-section: 184px;
+  --space-heading: 56px;
+  --space-intro: 64px;
+  --space-after-intro: 128px;
+  --space-row: 52px;
+  --space-cards: 28px;
   --radius-panel: 48px;
   --radius-card: 28px;
 }
 
-$phone: 720px;
+// Follows the device until the visitor picks a mode in the header.
+:root {
+  @include light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  @include dark;
+}
+
+@mixin phone {
+  @media (max-width: 720px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: 721px) and (max-width: 1040px) {
+    @content;
+  }
+}
+
+:root {
+  @include tablet {
+    --gutter: 40px;
+    --space-section: 144px;
+    --space-after-intro: 104px;
+  }
+
+  @include phone {
+    --space-section: 120px;
+    --space-heading: 40px;
+    --space-intro: 48px;
+    --space-after-intro: 88px;
+    --space-row: 40px;
+  }
+}

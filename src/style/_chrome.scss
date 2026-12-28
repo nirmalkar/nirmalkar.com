@@ -10,8 +10,8 @@
   gap: 4px 28px;
   padding: 20px 0;
   // Stretches the background to the window edges.
-  box-shadow: 0 0 0 100vmax var(--page);
-  background: var(--page);
+  box-shadow: 0 0 0 100vmax var(--bg);
+  background: var(--bg);
   clip-path: inset(0 -100vmax);
 
   &__name {
@@ -21,6 +21,12 @@
     letter-spacing: -0.02em;
     line-height: 44px;
     text-decoration: none;
+  }
+
+  &__menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
   }
 
   &__nav {
@@ -36,24 +42,98 @@
     text-decoration: none;
   }
 
-  @media (max-width: $phone) {
+  // A phone held sideways has no room to spare.
+  @media (max-height: 480px) {
     position: static;
-    column-gap: 12px;
+  }
 
-    &__nav {
-      flex-basis: 100%;
-      gap: 0 24px;
-      order: 3;
+  @include tablet {
+    &__menu {
+      gap: 20px;
+    }
+  }
+
+  @include phone {
+    gap: 0 8px;
+    padding: 8px 0;
+
+    &__long {
+      display: none;
     }
 
-    .button {
-      padding: 0 18px;
+    &__menu {
+      display: none;
+      flex: 1 1 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      order: 5;
+      padding: 8px 0 16px;
+
+      &--open {
+        display: flex;
+      }
+
+      .button {
+        border-radius: 26px;
+        line-height: 52px;
+        text-align: center;
+      }
+    }
+
+    &__nav {
+      flex-direction: column;
+      align-items: stretch;
+      font-size: 20px;
+    }
+
+    &__nav &__link {
+      border-bottom: 2px solid var(--line);
+      line-height: 52px;
+    }
+  }
+
+  // Keeps both buttons on the first row.
+  @media (max-width: 350px) {
+    column-gap: 4px;
+
+    &__name {
+      font-size: 19px;
+    }
+  }
+}
+
+.round-button {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 23px;
+  background: var(--tint);
+  color: var(--ink);
+  cursor: pointer;
+  place-items: center;
+
+  &__sun {
+    display: var(--sun);
+  }
+
+  &__moon {
+    display: var(--moon);
+  }
+
+  &--menu {
+    display: none;
+
+    @include phone {
+      display: grid;
     }
   }
 }
 
 .footer {
-  background: var(--ink);
+  background: var(--foot);
   color: var(--white);
 
   a:not(.button) {
@@ -65,17 +145,17 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0 28px;
-    max-width: 1200px;
+    max-width: 1128px;
     box-sizing: content-box;
     margin: 0 auto;
-    padding: 28px 24px;
+    padding: 48px var(--gutter);
     font-size: 16px;
     line-height: 44px;
 
     &--closing {
       align-items: center;
       gap: 28px 48px;
-      padding: 72px 24px;
+      padding: 72px var(--gutter);
       font-size: 18px;
 
       a:not(.button) {
@@ -97,6 +177,13 @@
     align-items: center;
     gap: 12px 28px;
   }
+
+  @include phone {
+    &__inner,
+    &__inner--closing {
+      padding: 36px var(--gutter) calc(36px + env(safe-area-inset-bottom));
+    }
+  }
 }
 
 .not-found {
@@ -108,6 +195,6 @@
   padding: 56px 0;
 
   h1 {
-    font-size: clamp(42px, 7vw, 90px);
+    font-size: clamp(42px, 6.6vw, 82px);
   }
 }

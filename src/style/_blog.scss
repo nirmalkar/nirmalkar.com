@@ -3,11 +3,15 @@
 .blog {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  padding: 56px 0 120px;
+  gap: var(--space-heading);
+  padding: 88px 0 var(--space-section);
 
   h1 {
-    font-size: clamp(42px, 7vw, 90px);
+    font-size: clamp(42px, 6.6vw, 82px);
+  }
+
+  @include phone {
+    padding-top: 48px;
   }
 }
 
@@ -26,9 +30,9 @@
   select {
     height: 46px;
     padding: 0 14px;
-    border: 2px solid var(--border);
+    border: 2px solid var(--field);
     border-radius: 16px;
-    background: var(--white);
+    background: var(--card);
     color: var(--ink);
     font: inherit;
     font-size: 17px;
@@ -38,7 +42,7 @@
 .articles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-  gap: 16px;
+  gap: var(--space-cards);
 }
 
 .article {
@@ -47,7 +51,7 @@
   overflow: hidden;
   flex-direction: column;
   border-radius: var(--radius-card);
-  background: var(--white);
+  background: var(--card);
 
   &__text {
     display: flex;
@@ -104,7 +108,7 @@
   flex-direction: column;
   gap: 28px;
   margin: 0 auto;
-  padding: 56px 0 120px;
+  padding: 88px 0 var(--space-section);
 
   > h1 {
     font-size: clamp(36px, 5.2vw, 60px);
@@ -121,7 +125,7 @@
   }
 
   &__body {
-    color: var(--body-strong);
+    color: var(--strong);
     font-size: 19px;
     overflow-wrap: anywhere;
 
@@ -159,7 +163,7 @@
     }
 
     a {
-      color: var(--indigo-deep);
+      color: var(--link);
       font-weight: 600;
     }
 
@@ -176,11 +180,19 @@
     flex-direction: column;
     align-items: flex-start;
     padding-top: 24px;
-    border-top: 2px solid var(--rule);
+    border-top: 2px solid var(--line);
 
     a {
-      padding: 8px 0;
+      padding: 9px 0;
       line-height: 1.5;
+    }
+  }
+
+  @include phone {
+    padding-top: 48px;
+
+    &__image {
+      border-radius: 24px;
     }
   }
 }
@@ -189,14 +201,14 @@
   position: relative;
   margin: 10px 0;
   border-radius: 16px;
-  background: var(--ink);
+  background: var(--panel);
   color: var(--white);
   overflow-wrap: normal;
 
   pre {
     overflow-x: auto;
     margin: 0;
-    padding: 16px 92px 16px 20px;
+    padding: 19px 100px 19px 20px;
     font-size: 16px;
     line-height: 1.6;
   }
@@ -205,9 +217,10 @@
     position: absolute;
     top: 10px;
     right: 10px;
-    padding: 6px 14px;
+    height: 44px;
+    padding: 0 16px;
     border: 0;
-    border-radius: 16px;
+    border-radius: 22px;
     background: var(--indigo);
     color: var(--white);
     cursor: pointer;

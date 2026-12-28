@@ -3,8 +3,8 @@
 .case-intro {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding: 56px 0 64px;
+  gap: 36px;
+  padding: 88px 0 112px;
 
   &__product {
     display: flex;
@@ -16,13 +16,18 @@
   }
 
   h1 {
-    font-size: clamp(42px, 7vw, 90px);
+    font-size: clamp(42px, 6.6vw, 82px);
+  }
+
+  @include phone {
+    gap: 28px;
+    padding: 48px 0 72px;
   }
 }
 
 .case-shot {
   overflow: hidden;
-  padding: 40px 40px 0;
+  padding: 56px 56px 0;
   border-radius: var(--radius-panel);
   background: var(--indigo);
 
@@ -31,13 +36,22 @@
     border-radius: 24px 24px 0 0;
     isolation: isolate;
   }
+
+  @include phone {
+    padding: 16px 16px 0;
+    border-radius: 32px;
+
+    &__image {
+      border-radius: 18px 18px 0 0;
+    }
+  }
 }
 
 .case-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px 40px;
-  padding-top: 48px;
+  gap: 32px 40px;
+  padding-top: 72px;
 
   .fact {
     flex: 1 1 220px;
@@ -46,21 +60,22 @@
       margin-top: 4px;
     }
   }
+
+  @include phone {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+  }
 }
 
 .loop {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
-  gap: 48px 36px;
-  padding: 48px;
+  gap: 56px 40px;
+  padding: 64px;
   border-radius: var(--radius-panel);
-  background: var(--ink);
+  background: var(--panel);
   color: var(--white);
-
-  @media (max-width: $phone) {
-    padding: 36px 28px;
-    border-radius: 32px;
-  }
 
   li {
     display: flex;
@@ -77,9 +92,35 @@
   }
 
   p {
-    color: var(--on-ink);
+    color: var(--on-black);
     font-size: 17px;
     line-height: 1.5;
+  }
+
+  // The picture sits to the left of the title and text.
+  @include phone {
+    gap: 44px;
+    padding: 40px 24px;
+    border-radius: 36px;
+
+    li {
+      display: grid;
+      align-items: start;
+      gap: 4px 18px;
+      grid-template-columns: 84px minmax(0, 1fr);
+    }
+
+    svg {
+      width: 84px;
+      height: auto;
+      margin-top: 2px;
+      grid-row: span 2;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 21px;
+    }
   }
 }
 
@@ -87,50 +128,57 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 40px 56px;
-  padding: 48px;
-  border-radius: var(--radius-panel);
+  gap: 48px 72px;
+  padding: 72px 64px;
+  border-radius: 56px;
   background: var(--indigo);
   color: var(--white);
 
-  @media (max-width: $phone) {
-    padding: 32px 24px;
-    border-radius: 36px;
-  }
-
   &__text {
     display: flex;
-    flex: 1 1 420px;
+    flex: 1 1 400px;
     flex-direction: column;
-    gap: 18px;
+    gap: 26px;
     font-size: 20px;
     font-weight: 500;
   }
 
   &__example {
     display: flex;
-    flex: 1 1 380px;
+    flex: 1 1 360px;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
+  }
+
+  @include phone {
+    gap: 40px;
+    padding: 40px 24px 24px;
+    border-radius: 36px;
+
+    &__text,
+    &__example {
+      flex-basis: 100%;
+      font-size: 18px;
+    }
   }
 }
 
 .example {
   box-sizing: border-box;
-  flex: 1 1 240px;
+  flex: 1 1 170px;
   padding: 26px 28px;
   border-radius: var(--radius-card);
   background: var(--white);
-  color: var(--ink);
+  color: var(--black);
 
   &__label {
-    color: var(--muted);
+    color: #5a5870;
     font-size: 17px;
   }
 
   &__word {
     margin-top: 4px;
-    font-size: clamp(34px, 4vw, 50px);
+    font-size: clamp(34px, 3.4vw, 40px);
     font-weight: 900;
     letter-spacing: -0.035em;
     line-height: 1.1;
@@ -147,12 +195,12 @@
 
   &--ink {
     flex-basis: 100%;
-    background: var(--ink);
+    background: var(--black);
     color: var(--white);
   }
 
   &--ink &__label {
-    color: var(--on-ink);
+    color: var(--on-black);
   }
 
   &__options {
@@ -163,7 +211,7 @@
 
     span {
       padding: 10px 24px;
-      border: 2px solid var(--border);
+      border: 2px solid #8a88a3;
       border-radius: 28px;
       font-size: 26px;
       font-weight: 800;
@@ -173,7 +221,30 @@
     .example__picked {
       border-color: var(--yellow);
       background: var(--yellow);
-      color: var(--ink);
+      color: var(--black);
+    }
+  }
+
+  @include phone {
+    flex-basis: 110px;
+    padding: 16px;
+    border-radius: 22px;
+
+    &__label {
+      font-size: 15px;
+    }
+
+    &__word {
+      font-size: clamp(23px, 7.4vw, 30px);
+    }
+
+    &--ink {
+      flex-basis: 100%;
+      padding: 20px;
+    }
+
+    &--ink &__label {
+      font-size: 17px;
     }
   }
 }
@@ -182,8 +253,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 48px 64px;
-  padding-top: 112px;
+  gap: 56px 96px;
+  padding-top: var(--space-section);
 
   &__text {
     display: flex;
@@ -200,9 +271,22 @@
   &__image {
     width: 100%;
     min-width: 0;
-    max-width: 640px;
-    flex: 1 1 480px;
+    max-width: 560px;
+    flex: 1 1 460px;
     border-radius: 36px;
     isolation: isolate;
+  }
+
+  @include phone {
+    gap: 44px;
+
+    &__text,
+    &__image {
+      flex-basis: 100%;
+    }
+
+    &__image {
+      border-radius: 24px;
+    }
   }
 }
