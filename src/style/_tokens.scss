@@ -67,13 +67,16 @@
   --tint-amber: 225, 162, 0;
 
   // The only text sizes, in rem so they follow the visitor's browser setting.
-  --h1: clamp(2.375rem, 1.55rem + 2.4vw, 3.25rem);
+  --h1: clamp(2.125rem, 1.4rem + 2.4vw, 3.25rem);
   --h2: clamp(1.75rem, 1.45rem + 0.9vw, 2.125rem);
   --h3: 1.125rem;
   --lead: 1.125rem;
   --text: 1rem;
   --small: 0.9375rem;
   --tiny: 0.875rem;
+
+  // How much very large windows enlarge the page. See _base.scss.
+  --zoom: 1;
 
   // Spacing.
   --gutter: 56px;

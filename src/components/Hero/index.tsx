@@ -3,6 +3,7 @@ import React from 'react';
 import type { FC } from 'react';
 import { links } from '../../constants/links';
 import type { ContentImage } from '../../types/content';
+import { withPortraitSizes } from '../../utils/portrait';
 
 interface Props {
   heading: string;
@@ -33,7 +34,7 @@ const Hero: FC<Props> = ({ heading, intro, portrait }) => (
     {/* The largest image at the top of the page, so it loads first. */}
     <GatsbyImage
       className="hero__portrait"
-      image={portrait.gatsbyImage}
+      image={withPortraitSizes(portrait.gatsbyImage)}
       alt={portrait.description}
       loading="eager"
     />

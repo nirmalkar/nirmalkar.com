@@ -183,7 +183,7 @@
 
 .not-found {
   display: flex;
-  min-height: 60vh;
+  min-height: calc(60vh / var(--zoom));
   flex-direction: column;
   justify-content: center;
   gap: 28px;

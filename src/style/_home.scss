@@ -43,18 +43,19 @@
 
   // Fills the window under the header, so projects start below the fold.
   @include desktop {
-    min-height: clamp(520px, calc(100vh - 78px), 940px);
-    min-height: clamp(520px, calc(100svh - 78px), 940px);
-    gap: 80px;
-    padding: 40px 0 56px;
+    min-height: clamp(520px, calc(100vh / var(--zoom) - 78px), 1100px);
+    min-height: clamp(520px, calc(100svh / var(--zoom) - 78px), 1100px);
+    gap: 72px;
+    padding: 32px 0 40px;
 
     &__heading {
-      max-width: 13.5em;
+      max-width: 14em;
       text-wrap: balance;
     }
 
     &__portrait {
-      width: clamp(340px, 30vw, 400px);
+      // Grows with the window, to keep the space around it even.
+      width: clamp(340px, min(34vw, 58vh) / var(--zoom), 540px);
       max-width: none;
       flex: none;
       border-radius: 28px;
@@ -172,6 +173,7 @@
 
   h2,
   h3 {
+    font-weight: 800;
     letter-spacing: -0.015em;
     line-height: 1.2;
   }
@@ -386,8 +388,7 @@
   h2 {
     flex: 1 1 300px;
     font-size: var(--h2);
-    letter-spacing: -0.04em;
-    line-height: 1.02;
+    line-height: 1.15;
   }
 
   &__text {
@@ -456,8 +457,7 @@
 
     h2 {
       font-size: var(--h2);
-      letter-spacing: -0.04em;
-      line-height: 1;
+      line-height: 1.15;
       text-wrap: balance;
     }
 
