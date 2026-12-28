@@ -1,0 +1,6 @@
+# For Netlify, which serves nirmalkar.com. Keep in step with vercel.json.
+/about    /#about       301
+/info     /#about       301
+/journey  /#experience  301
+/work     /#projects    301
+/contact  /#contact     301
