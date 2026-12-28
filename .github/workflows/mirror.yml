@@ -7,25 +7,28 @@ on:
   delete:
   workflow_dispatch:
 
+# One run at a time, so an older run can't overwrite a newer one.
+concurrency:
+  group: mirror
+
 jobs:
   mirror:
     if: github.repository == 'nirmalkar/nirmalkar.com'
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout full repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Configure Git identity
+      # A normal checkout only has the branch that was pushed, so mirroring from
+      # it would delete every other branch. A mirror clone has all of them.
+      - name: Clone every branch and tag
+        env:
+          TOKEN: ${{ github.token }}
         run: |
-          git config --global user.name "Mirror Bot"
-          git config --global user.email "mirror-bot@users.noreply.github.com"
+          git clone --mirror "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo.git
 
       - name: Push to mirror repository
         env:
           TOKEN: ${{ secrets.MIRROR_TOKEN }}
         run: |
-          git push --mirror https://x-access-token:${TOKEN}@github.com/hemantnirmalkar/nirmalkar.com.git
+          git -C repo.git push --prune \
+            "https://x-access-token:${TOKEN}@github.com/hemantnirmalkar/nirmalkar.com.git" \
+            "+refs/heads/*:refs/heads/*" "+refs/tags/*:refs/tags/*"
