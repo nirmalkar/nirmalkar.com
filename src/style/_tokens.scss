@@ -2,13 +2,12 @@
   --bg: #f5f3fe;
   --card: #fff;
   --tint: #e6e4f9;
-  --pill: #fff;
   --ink: #17171f;
   --body: #45435a;
   --strong: #33314a;
   --muted: #5a5870;
   --link: #4540cf;
-  --line: #e6e4f9;
+  --line: #d9d6ef;
   --field: #8a88a3;
   --panel: #17171f;
   --foot: #17171f;
@@ -16,6 +15,8 @@
   --button-text: #fff;
   --tile: #17171f;
   --error: #b3123f;
+  --soft: 0.1;
+  --edge: 0.2;
   --sun: none;
   --moon: block;
 
@@ -26,7 +27,6 @@
   --bg: #0f0e17;
   --card: #1b1a28;
   --tint: #1b1a28;
-  --pill: #2e2c42;
   --ink: #f4f3fb;
   --body: #c9c7da;
   --strong: #dad8e8;
@@ -40,6 +40,8 @@
   --button-text: #17171f;
   --tile: #34324b;
   --error: #ff9db8;
+  --soft: 0.17;
+  --edge: 0.3;
   --sun: block;
   --moon: none;
 
@@ -56,16 +58,30 @@
   --white: #fff;
   --on-black: #d5d4e2;
 
+  // Used at a low opacity behind text. See --soft and --edge.
+  --tint-indigo: 98, 93, 245;
+  --tint-violet: 139, 93, 251;
+  --tint-pink: 254, 80, 143;
+  --tint-green: 14, 165, 122;
+  --tint-orange: 250, 138, 62;
+  --tint-amber: 225, 162, 0;
+
+  // The only text sizes, in rem so they follow the visitor's browser setting.
+  --h1: clamp(2.375rem, 1.55rem + 2.4vw, 3.25rem);
+  --h2: clamp(1.75rem, 1.45rem + 0.9vw, 2.125rem);
+  --h3: 1.125rem;
+  --lead: 1.125rem;
+  --text: 1rem;
+  --small: 0.9375rem;
+  --tiny: 0.875rem;
+
   // Spacing.
-  --gutter: 24px;
-  --space-section: 184px;
-  --space-heading: 56px;
-  --space-intro: 64px;
-  --space-after-intro: 128px;
-  --space-row: 52px;
-  --space-cards: 28px;
-  --radius-panel: 48px;
-  --radius-card: 28px;
+  --gutter: 56px;
+  --space-section: 120px;
+  --space-heading: 36px;
+  --space-cards: 20px;
+  --radius-panel: 28px;
+  --radius-card: 20px;
 }
 
 // Follows the device until the visitor picks a mode in the header.
@@ -95,18 +111,25 @@
   }
 }
 
+@mixin desktop {
+  @media (min-width: 1041px) {
+    @content;
+  }
+}
+
 :root {
   @include tablet {
     --gutter: 40px;
-    --space-section: 144px;
-    --space-after-intro: 104px;
+    --space-section: 112px;
+    --radius-panel: 24px;
+    --radius-card: 16px;
   }
 
   @include phone {
-    --space-section: 120px;
-    --space-heading: 40px;
-    --space-intro: 48px;
-    --space-after-intro: 88px;
-    --space-row: 40px;
+    --gutter: 24px;
+    --space-section: 96px;
+    --space-heading: 28px;
+    --radius-panel: 20px;
+    --radius-card: 16px;
   }
 }

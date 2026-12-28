@@ -30,7 +30,6 @@ export interface SkillGroup {
   tools: string[];
   projects: ProjectRef[] | null;
   usedAt: string | null;
-  highlighted: boolean;
 }
 
 export interface Fact {

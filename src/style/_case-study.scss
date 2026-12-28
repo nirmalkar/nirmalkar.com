@@ -3,24 +3,19 @@
 .case-intro {
   display: flex;
   flex-direction: column;
-  gap: 36px;
-  padding: 88px 0 112px;
+  gap: 28px;
+  padding: 64px 0 80px;
 
   &__product {
     display: flex;
     align-items: center;
     gap: 16px;
-    font-size: 34px;
-    font-weight: 900;
+    font-size: var(--h3);
+    font-weight: 800;
     letter-spacing: -0.035em;
   }
 
-  h1 {
-    font-size: clamp(42px, 6.6vw, 82px);
-  }
-
   @include phone {
-    gap: 28px;
     padding: 48px 0 72px;
   }
 }
@@ -33,17 +28,25 @@
 
   &__image {
     display: block;
-    border-radius: 24px 24px 0 0;
+    border-radius: 10px 10px 0 0;
     isolation: isolate;
+  }
+
+  @include desktop {
+    padding: 64px clamp(64px, 8vw, 112px) 0;
+
+    // Shows the top of the picture only.
+    &__image {
+      aspect-ratio: 16 / 9;
+
+      img {
+        object-position: top;
+      }
+    }
   }
 
   @include phone {
     padding: 16px 16px 0;
-    border-radius: 32px;
-
-    &__image {
-      border-radius: 18px 18px 0 0;
-    }
   }
 }
 
@@ -85,23 +88,25 @@
 
   h3 {
     margin-top: 10px;
-    font-size: 24px;
-    font-weight: 800;
+    font-size: var(--h3);
     letter-spacing: -0.025em;
     line-height: 1.2;
   }
 
   p {
     color: var(--on-black);
-    font-size: 17px;
+    font-size: var(--small);
     line-height: 1.5;
+  }
+
+  @media (min-width: 1041px) and (max-width: 1239px) {
+    padding: 48px;
   }
 
   // The picture sits to the left of the title and text.
   @include phone {
     gap: 44px;
     padding: 40px 24px;
-    border-radius: 36px;
 
     li {
       display: grid;
@@ -119,7 +124,6 @@
 
     h3 {
       margin: 0;
-      font-size: 21px;
     }
   }
 }
@@ -130,7 +134,7 @@
   align-items: center;
   gap: 48px 72px;
   padding: 72px 64px;
-  border-radius: 56px;
+  border-radius: var(--radius-panel);
   background: var(--indigo);
   color: var(--white);
 
@@ -139,7 +143,6 @@
     flex: 1 1 400px;
     flex-direction: column;
     gap: 26px;
-    font-size: 20px;
     font-weight: 500;
   }
 
@@ -150,15 +153,17 @@
     gap: 14px;
   }
 
+  @media (min-width: 1041px) and (max-width: 1239px) {
+    padding: 48px;
+  }
+
   @include phone {
     gap: 40px;
     padding: 40px 24px 24px;
-    border-radius: 36px;
 
     &__text,
     &__example {
       flex-basis: 100%;
-      font-size: 18px;
     }
   }
 }
@@ -167,19 +172,18 @@
   box-sizing: border-box;
   flex: 1 1 170px;
   padding: 26px 28px;
-  border-radius: var(--radius-card);
+  border-radius: 14px;
   background: var(--white);
   color: var(--black);
 
   &__label {
     color: #5a5870;
-    font-size: 17px;
   }
 
   &__word {
     margin-top: 4px;
-    font-size: clamp(34px, 3.4vw, 40px);
-    font-weight: 900;
+    font-size: var(--h2);
+    font-weight: 800;
     letter-spacing: -0.035em;
     line-height: 1.1;
   }
@@ -212,8 +216,8 @@
     span {
       padding: 10px 24px;
       border: 2px solid #8a88a3;
-      border-radius: 28px;
-      font-size: 26px;
+      border-radius: 14px;
+      font-size: var(--h3);
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -228,23 +232,16 @@
   @include phone {
     flex-basis: 110px;
     padding: 16px;
-    border-radius: 22px;
+    border-radius: 10px;
 
-    &__label {
-      font-size: 15px;
-    }
-
+    // Fits two side by side on the smallest phones.
     &__word {
-      font-size: clamp(23px, 7.4vw, 30px);
+      font-size: clamp(1.4375rem, 7.4vw, 1.875rem);
     }
 
     &--ink {
       flex-basis: 100%;
       padding: 20px;
-    }
-
-    &--ink &__label {
-      font-size: 17px;
     }
   }
 }
@@ -264,7 +261,6 @@
 
     p {
       color: var(--body);
-      font-size: 20px;
     }
   }
 
@@ -273,7 +269,7 @@
     min-width: 0;
     max-width: 560px;
     flex: 1 1 460px;
-    border-radius: 36px;
+    border-radius: 20px;
     isolation: isolate;
   }
 
@@ -286,7 +282,7 @@
     }
 
     &__image {
-      border-radius: 24px;
+      border-radius: 10px;
     }
   }
 }

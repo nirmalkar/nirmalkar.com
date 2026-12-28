@@ -5,18 +5,16 @@ import ProjectIcon from '../ProjectIcon';
 
 interface Props {
   projects: ProjectRef[];
-  // Skill tiles are tinted, so their icons sit on a backing of their own.
-  onTint?: boolean;
+  // Smaller icons and short names, for the skill cards.
+  compact?: boolean;
 }
 
-const ProjectList: FC<Props> = ({ projects, onTint = false }) => (
-  <ul className={`project-list${onTint ? ' project-list--tint' : ''}`}>
+const ProjectList: FC<Props> = ({ projects, compact = false }) => (
+  <ul className={`project-list${compact ? ' project-list--compact' : ''}`}>
     {projects.map((project) => (
       <li key={project.key}>
-        <span className="project-list__icon">
-          <ProjectIcon name={project.key} size={onTint ? 34 : 36} />
-        </span>
-        <span>{(onTint && project.shortName) || project.name}</span>
+        <ProjectIcon name={project.key} size={compact ? 24 : 36} />
+        <span>{(compact && project.shortName) || project.name}</span>
       </li>
     ))}
   </ul>

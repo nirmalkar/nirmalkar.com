@@ -9,21 +9,23 @@ interface Props {
 
 const ProjectGrid: FC<Props> = ({ projects }) => (
   <section id="projects" className="projects" aria-label="Projects">
+    {/* Wide screens only. Elsewhere the section keeps just its label. */}
+    <h2 className="section__heading projects__heading">Projects</h2>
     <div className="projects__featured">
       {projects
         .filter(({ featured }) => featured)
         .map((project) => (
           <article className="project project--card" key={project.key}>
-            <ProjectIcon name={project.key} size={112} tight />
+            <ProjectIcon name={project.key} size={56} tight />
             <div className="project__text">
               <h2>{project.name}</h2>
               <p>{project.summary}</p>
-              {project.linkUrl && project.linkText && (
-                <a className="text-link" href={project.linkUrl}>
-                  {project.linkText}
-                </a>
-              )}
             </div>
+            {project.linkUrl && project.linkText && (
+              <a className="text-link" href={project.linkUrl}>
+                {project.linkText}
+              </a>
+            )}
           </article>
         ))}
     </div>
@@ -32,7 +34,7 @@ const ProjectGrid: FC<Props> = ({ projects }) => (
         .filter(({ featured }) => !featured)
         .map((project) => (
           <article className="project" key={project.key}>
-            <ProjectIcon name={project.key} size={64} tight />
+            <ProjectIcon name={project.key} size={40} tight />
             <div className="project__text">
               <h3>{project.name}</h3>
               <p>{project.summary}</p>
