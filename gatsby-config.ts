@@ -36,11 +36,10 @@ const config: GatsbyConfig = {
   graphqlTypegen: true,
   plugins: [
     'gatsby-plugin-sass',
-    'gatsby-plugin-emotion',
     {
-      resolve: 'gatsby-plugin-google-analytics',
+      resolve: 'gatsby-plugin-google-gtag',
       options: {
-        trackingId: 'G-M4TGDCN1CL',
+        trackingIds: ['G-M4TGDCN1CL'],
       },
     },
     'gatsby-plugin-image',

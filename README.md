@@ -12,7 +12,7 @@ Contact: Reach out if you’re interested in opportunities or just want to conne
 Frontend: Gatsby.js, TypeScript, SCSS <br/>
 Backend: Contentful headless CMS and Graphql.<br/>
 Tools: Git, GitHub<br/>
-Hosting: Netlify
+Hosting: Netlify, set up in `netlify.toml` and `static/_redirects`
 
 ## Getting Started
 
@@ -63,14 +63,20 @@ The portfolio should now be running at `http://localhost:8000` (or another port 
 
 ## Usage
 
-Customize the website by modifying the files in the src directory. Update your content in the following files:
+The text, projects, jobs and skills live in Contentful. Edit and publish them there, then rebuild the site.
 
-Landing Page: `src/pages/index.tsx`<br/>
-About Page: `src/pages/about.tsx`. <br/>
-Blog Page: `src/pages/blog.tsx`<br/>
-Contact Page: `src/pages/contact.tsx`<br/>
-Info Page: `src/pages/info.tsx`<br/>
-Work Page: `src/pages/work.tsx`
+| Contentful type | Where it shows |
+| --- | --- |
+| Homepage | Homepage text, portrait and facts |
+| Site project | Project cards. The key picks the icon in `src/components/ProjectIcon/icons.tsx` |
+| Site job | "Where I've worked" |
+| Site skill group | "What I work with" |
+| Case study | A "how I built it" page, at the address in its key, such as `/peccu/` |
+| Blog Post | `/blog/` |
+
+Copy `.env.example` to `.env.development` and fill it in before starting the site.
+
+`npm run content:import` adds the starting content in `content/` to an empty Contentful space. It never changes anything that already exists.
 
 ## Deployment
 
@@ -104,4 +110,4 @@ If you have any questions or feedback, please reach out to me:
 
 Email: hemantnirmalkar17@gmail.com <br/>
 LinkedIn: https://www.linkedin.com/in/nirmalkar/<br/>
-website: https://www.nirmalkar.com/contact/
+website: https://www.nirmalkar.com/#contact

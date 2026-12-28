@@ -1,58 +1,133 @@
-import type { PageProps } from 'gatsby';
 import { graphql } from 'gatsby';
-import React, { useMemo } from 'react';
-import Intro from '../components/Intro';
-import Layout from '../components/layout';
-import Seo from '../components/seo';
+import type { HeadProps, PageProps } from 'gatsby';
+import React from 'react';
+import type { FC } from 'react';
+import About from '../components/About';
+import ContactForm from '../components/ContactForm';
+import Experience from '../components/Experience';
+import Footer from '../components/Footer';
+import Header from '../components/Header';
+import Hero from '../components/Hero';
+import ProjectGrid from '../components/ProjectGrid';
+import Seo from '../components/Seo';
+import Skills from '../components/Skills';
+import type { HomePage, Job, Project, SkillGroup } from '../types/content';
 
-interface BioData {
-  bio: {
-    bio: string;
-  };
-  salutation: string;
-  intro: string;
+interface Data {
+  home: HomePage;
+  projects: { nodes: Project[] };
+  jobs: { nodes: Job[] };
+  skills: { nodes: SkillGroup[] };
 }
 
-interface BioQuery {
-  allContentfulLandingPageContent: {
-    edges: Array<{
-      node: BioData;
-    }>;
-  };
-}
-
-interface IndexPageProps extends PageProps {
-  data: BioQuery;
-}
-
-const IndexPage: React.FC<IndexPageProps> = ({ data }) => {
-  const bio = useMemo(() => {
-    return data?.allContentfulLandingPageContent?.edges?.[0]?.node;
-  }, [data]);
-
-  return (
-    <Layout>
-      <Seo
-        title="Home"
-        description="Hemant Nirmalkar - Full Stack Developer. Welcome to my personal portfolio website where I share my projects, blog posts, and professional experience."
-      />
-      {bio && <Intro bioData={bio} />}
-    </Layout>
-  );
-};
+const IndexPage: FC<PageProps<Data>> = ({
+  data: { home, projects, jobs, skills },
+}) => (
+  <>
+    <div className="page">
+      <Header />
+      <main>
+        <Hero heading={home.heading.heading} intro={home.intro.intro} />
+        <ProjectGrid projects={projects.nodes} />
+        <Experience heading={home.experienceHeading} jobs={jobs.nodes} />
+        <Skills heading={home.skillsHeading} skills={skills.nodes} />
+        <About
+          heading={home.aboutHeading}
+          text={home.about.about}
+          portrait={home.portrait}
+          facts={home.facts.items}
+        />
+        <ContactForm heading={home.contactHeading} text={home.contactText} />
+      </main>
+    </div>
+    <Footer />
+  </>
+);
 
 export default IndexPage;
-export const pageQuery = graphql`
-  query BioQuery {
-    allContentfulLandingPageContent {
-      edges {
-        node {
-          bio {
-            bio
-          }
-          salutation
-          intro
+
+export const Head: FC<HeadProps<Data>> = ({ data: { home } }) => (
+  <Seo title={home.metaTitle} description={home.metaDescription} path="/" />
+);
+
+export const query = graphql`
+  query HomePageQuery {
+    home: contentfulHomepage {
+      metaTitle
+      metaDescription
+      heading {
+        heading
+      }
+      intro {
+        intro
+      }
+      experienceHeading
+      skillsHeading
+      aboutHeading
+      about {
+        about
+      }
+      portrait {
+        description
+        gatsbyImage(
+          layout: CONSTRAINED
+          width: 420
+          height: 420
+          placeholder: BLURRED
+        )
+      }
+      facts {
+        items {
+          label
+          value
         }
+      }
+      contactHeading
+      contactText
+    }
+    projects: allContentfulSiteProject(sort: { order: ASC }) {
+      nodes {
+        key
+        name
+        shortName
+        company
+        summary
+        stack
+        featured
+        linkText
+        linkUrl
+      }
+    }
+    jobs: allContentfulSiteJob(sort: { order: ASC }) {
+      nodes {
+        key
+        company
+        role
+        dates
+        current
+        summary {
+          summary
+        }
+        projects {
+          key
+          name
+          shortName
+        }
+      }
+    }
+    skills: allContentfulSiteSkillGroup(sort: { order: ASC }) {
+      nodes {
+        key
+        title
+        summary
+        tools
+        projects {
+          key
+          name
+          shortName
+        }
+        usedAt
+        highlighted
       }
     }
   }

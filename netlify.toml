@@ -1,0 +1,26 @@
+# Netlify serves nirmalkar.com. Old page redirects are in static/_redirects.
+[build]
+  command = "npm run clean && npm run build"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "22"
+  GATSBY_TELEMETRY_DISABLED = "1"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
