@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<style>
+.bg{fill:#17171F}.edge{stroke:#77758F}.n{stroke:#FFFFFF}
+@media (prefers-color-scheme:dark){.bg{fill:#F5F3FE}.edge{stroke:none}.n{stroke:#17171F}}
+</style>
+<rect class="bg" width="1024" height="1024" rx="229"/>
+<rect class="edge" x="24" y="24" width="976" height="976" rx="205" fill="none" stroke-width="48"/>
+<path class="n" d="M296 760V264L728 760V264" fill="none" stroke-width="144" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
