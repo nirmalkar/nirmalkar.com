@@ -27,14 +27,17 @@ const IndexPage: FC<PageProps<Data>> = ({
     <div className="page">
       <Header />
       <main>
-        <Hero heading={home.heading.heading} intro={home.intro.intro} />
+        <Hero
+          heading={home.heading.heading}
+          intro={home.intro.intro}
+          portrait={home.portrait}
+        />
         <ProjectGrid projects={projects.nodes} />
         <Experience heading={home.experienceHeading} jobs={jobs.nodes} />
         <Skills heading={home.skillsHeading} skills={skills.nodes} />
         <About
           heading={home.aboutHeading}
           text={home.about.about}
-          portrait={home.portrait}
           facts={home.facts.items}
         />
         <ContactForm heading={home.contactHeading} text={home.contactText} />
@@ -46,9 +49,26 @@ const IndexPage: FC<PageProps<Data>> = ({
 
 export default IndexPage;
 
-export const Head: FC<HeadProps<Data>> = ({ data: { home } }) => (
-  <Seo title={home.metaTitle} description={home.metaDescription} path="/" />
-);
+export const Head: FC<HeadProps<Data>> = ({ data: { home } }) => {
+  // The first source is the smallest format, and browsers that can't show it
+  // skip the preload.
+  const photo = home.portrait.gatsbyImage.images.sources?.[0];
+  return (
+    <>
+      <Seo title={home.metaTitle} description={home.metaDescription} path="/" />
+      {photo && (
+        <link
+          rel="preload"
+          as="image"
+          type={photo.type}
+          imageSrcSet={photo.srcSet}
+          imageSizes={photo.sizes}
+          {...{ fetchpriority: 'high' }}
+        />
+      )}
+    </>
+  );
+};
 
 export const query = graphql`
   query HomePageQuery {
@@ -71,8 +91,8 @@ export const query = graphql`
         description
         gatsbyImage(
           layout: CONSTRAINED
-          width: 420
-          height: 420
+          width: 460
+          height: 460
           placeholder: BLURRED
         )
       }
@@ -90,9 +110,7 @@ export const query = graphql`
         key
         name
         shortName
-        company
         summary
-        stack
         featured
         linkText
         linkUrl

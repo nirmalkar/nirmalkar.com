@@ -6,17 +6,13 @@ const projects = [
   {
     key: 'bytescript',
     name: 'ByteScript',
-    summary:
-      'Developers learn together here, with coding challenges and real-time peer programming.',
-    stack: 'React, Next.js, TypeScript, Node.js, WebRTC',
+    summary: 'Learn to code together',
     featured: true,
   },
   {
     key: 'peccu',
     name: 'Peccu',
-    summary:
-      'An AI speaking coach that listens, scores how you speak and shows you what to fix next.',
-    stack: 'Next.js, TypeScript, FastAPI, MySQL, Whisper',
+    summary: 'An AI speaking coach',
     featured: true,
     linkText: 'See how I built it',
     linkUrl: '/peccu/',
@@ -25,38 +21,32 @@ const projects = [
     key: 'unigy',
     name: 'Unigy Softclient',
     shortName: 'Unigy',
-    company: 'IPC Systems',
-    summary: 'Secure real-time calling for financial traders',
+    summary: 'Secure calls for traders',
   },
   {
     key: 'eject-x',
     name: 'Eject-X',
-    company: 'Körber Pharma',
-    summary: 'The APIs behind an AI that finds faulty vials',
+    summary: 'AI that finds faulty vials',
   },
   {
     key: 'sv-observer',
     name: 'SV-Observer',
-    company: 'Körber Pharma',
-    summary: 'The control app for vial inspection machines',
+    summary: 'Controls inspection machines',
   },
   {
     key: 'byjus-math',
     name: "BYJU'S Math",
-    company: "BYJU'S FutureSchool",
-    summary: 'Animated maths lessons with a points system',
+    summary: 'Animated maths lessons',
   },
   {
     key: 'tr-vesta',
     name: 'TR-Vesta',
-    company: 'WhiteHat Jr',
-    summary: 'Assessments for hiring and training teachers',
+    summary: 'Assessments for teachers',
   },
   {
     key: 'peoplebox',
     name: 'Peoplebox',
-    company: 'HR software',
-    summary: 'Live staff survey and company goal dashboards',
+    summary: 'Staff surveys and goals',
   },
 ];
 

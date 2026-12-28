@@ -7,9 +7,7 @@ export interface ProjectRef {
 }
 
 export interface Project extends ProjectRef {
-  company: string | null;
   summary: string;
-  stack: string | null;
   featured: boolean;
   linkText: string | null;
   linkUrl: string | null;

@@ -4,19 +4,33 @@
   display: flex;
   min-height: 670px;
   box-sizing: border-box;
-  flex-direction: column;
-  justify-content: center;
-  gap: 36px;
-  padding: 40px 0 64px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px 72px;
+  padding: 40px 0 72px;
   scroll-margin-top: 90px;
 
   @media (max-width: $phone) {
     min-height: 600px;
   }
 
+  &__text {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 560px;
+    flex-direction: column;
+    gap: 32px;
+  }
+
   &__heading {
-    font-size: clamp(44px, 8.3vw, 106px);
+    font-size: clamp(44px, 7.2vw, 90px);
+    text-wrap: wrap;
     white-space: pre-line;
+  }
+
+  .lead {
+    max-width: 600px;
+    font-size: 21px;
   }
 
   &__links {
@@ -25,15 +39,22 @@
     align-items: center;
     gap: 12px 28px;
   }
+
+  &__portrait {
+    width: 100%;
+    min-width: 0;
+    max-width: 460px;
+    flex: 1 1 320px;
+    border-radius: 56px;
+    // Keeps the rounded corners while the image fades in.
+    isolation: isolate;
+  }
 }
 
 .projects {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 32px;
-  border-radius: var(--radius-panel);
-  background: var(--indigo);
+  gap: 56px;
   scroll-margin-top: 104px;
 
   @media (max-width: $phone) {
@@ -41,86 +62,90 @@
   }
 
   &__featured {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 20px;
   }
 
   &__rest {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+    gap: 40px;
+    padding: 0 40px;
+
+    @media (max-width: $phone) {
+      padding: 0 24px;
+    }
   }
 }
 
-.project-large {
+.project {
   display: flex;
-  box-sizing: border-box;
-  flex: 1 1 440px;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 20px 32px;
-  padding: 28px 32px;
-  border-radius: var(--radius-card);
-  background: var(--white);
-
-  &__text {
-    display: flex;
-    flex: 1 1 240px;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  h2 {
-    font-size: 34px;
-    line-height: 1.1;
-  }
-
-  p {
-    font-size: 19px;
-  }
-
-  &__text &__stack {
-    color: var(--muted);
-    font-size: 16px;
-    text-wrap: wrap;
-  }
-
-  .text-link {
-    align-self: flex-start;
-  }
-}
-
-.project-small {
-  display: flex;
-  box-sizing: border-box;
   align-items: center;
   gap: 20px;
-  padding: 22px 24px;
-  border-radius: var(--radius-card);
-  background: var(--indigo-deep);
-  color: var(--white);
-  font-size: 16px;
 
   &__text {
     display: flex;
+    min-width: 0;
     flex-direction: column;
     gap: 4px;
   }
 
+  h2,
   h3 {
-    font-size: 20px;
     font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
   }
 
-  &__company {
-    color: var(--on-indigo);
+  h2 {
+    font-size: 32px;
+  }
+
+  h3 {
+    font-size: 20px;
   }
 
   p {
-    line-height: 1.45;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .text-link {
+    align-self: flex-start;
+    white-space: nowrap;
+  }
+
+  &--card {
+    box-sizing: border-box;
+    padding: 40px;
+    border-radius: 40px;
+    background: var(--white);
+
+    @media (max-width: $phone) {
+      padding: 24px;
+      border-radius: 32px;
+
+      h2 {
+        font-size: 26px;
+      }
+
+      .project-icon {
+        width: 88px;
+        height: 88px;
+      }
+    }
+
+    // Leaves room for the link on the smallest phones.
+    @media (max-width: 350px) {
+      gap: 12px;
+
+      .project-icon {
+        width: 64px;
+        height: 64px;
+      }
+    }
   }
 }
 
@@ -240,20 +265,23 @@
 
 .about {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 40px 72px;
+  flex-direction: column;
+  gap: 48px;
   padding: 104px 0;
   scroll-margin-top: 12px;
 
-  &__portrait {
-    width: 100%;
-    min-width: 0;
-    max-width: 420px;
-    flex: 1 1 280px;
-    border-radius: var(--radius-panel);
-    // Keeps the rounded corners while the image fades in.
-    isolation: isolate;
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px 72px;
+  }
+
+  h2 {
+    flex: 1 1 300px;
+    font-size: clamp(38px, 5.2vw, 66px);
+    letter-spacing: -0.04em;
+    line-height: 1.02;
   }
 
   &__text {
@@ -261,12 +289,6 @@
     flex: 2 1 460px;
     flex-direction: column;
     gap: 22px;
-
-    h2 {
-      font-size: clamp(38px, 5.2vw, 66px);
-      letter-spacing: -0.04em;
-      line-height: 1.02;
-    }
 
     p {
       color: var(--body);
@@ -277,10 +299,9 @@
 
   &__facts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 20px 32px;
-    margin-top: 10px;
-    padding-top: 24px;
+    padding-top: 28px;
     border-top: 2px solid var(--rule);
   }
 }
