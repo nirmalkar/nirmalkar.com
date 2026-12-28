@@ -12,7 +12,7 @@ Contact: Reach out if you’re interested in opportunities or just want to conne
 Frontend: Gatsby.js, TypeScript, SCSS <br/>
 Backend: Contentful headless CMS and Graphql.<br/>
 Tools: Git, GitHub<br/>
-Hosting: Netlify
+Hosting: Netlify, set up in `netlify.toml` and `static/_redirects`
 
 ## Getting Started
 
