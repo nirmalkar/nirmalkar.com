@@ -1,3 +1,4 @@
+const fs = require("fs");
 const path = require("path");
 
 exports.createPages = async ({ graphql, actions, reporter }) => {
@@ -9,10 +10,15 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
   const result = await graphql(
     `
       query GetAllBlogPosts {
-        allContentfulBlogPost {
+        allContentfulBlogPost(sort: { publishDate: ASC }) {
           nodes {
             title
             slug
+          }
+        }
+        allContentfulCaseStudy {
+          nodes {
+            key
           }
         }
       }
@@ -21,15 +27,27 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
 
   if (result.errors) {
     reporter.panicOnBuild(
-      `There was an error loading your Contentful posts`,
+      `There was an error loading your Contentful content`,
       result.errors
     );
     return;
   }
 
+  // A case study lives at its key, for example /peccu/
+  result.data.allContentfulCaseStudy.nodes.forEach(({ key }) => {
+    // Without its own sharing image, the page uses the homepage's
+    const socialImage = `/social/${key}.png`;
+    const hasSocialImage = fs.existsSync(path.join("./static", socialImage));
+    createPage({
+      path: `/${key}/`,
+      component: path.resolve("./src/templates/case-study.tsx"),
+      context: { key, socialImage: hasSocialImage ? socialImage : null },
+    });
+  });
+
   const posts = result.data.allContentfulBlogPost.nodes;
 
-  // Create blog posts pages
+  // Create blog posts pages, oldest first, so "previous" is the older post
   // But only if there's at least one blog post found in Contentful
   // `context` is available in the template as a prop and as a variable in GraphQL
 

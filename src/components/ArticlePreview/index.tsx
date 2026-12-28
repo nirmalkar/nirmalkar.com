@@ -1,60 +1,38 @@
 import { Link } from 'gatsby';
 import { GatsbyImage } from 'gatsby-plugin-image';
 import { renderRichText } from 'gatsby-source-contentful/rich-text';
-import React, { useContext } from 'react';
-import { ThemeContext } from '../../context/themeProvider';
-import type { BlogPost } from '../../types/posts';
+import React from 'react';
+import type { FC } from 'react';
+import type { BlogPreview } from '../../types/posts';
+import { formatDate } from '../../utils/formatDate';
 
-type ArticlePreviewPropsType = {
-  posts: BlogPost;
-};
+interface Props {
+  posts: BlogPreview[];
+}
 
-const ArticlePreview = ({ posts }: ArticlePreviewPropsType) => {
-  const { theme } = useContext(ThemeContext);
-  const { primary, oppositePrimary, oppositeSecondary } = theme.colors;
-  if (!posts) return null;
-  if (!Array.isArray(posts)) return null;
-
+const ArticlePreview: FC<Props> = ({ posts }) => {
+  if (!posts.length) return <p role="status">No posts on this topic yet.</p>;
   return (
-    <div className="article-preview-container">
-      <div className="articles">
-        {!posts.length && (
-          <div className="article-not-found">
-            <p style={{ color: oppositePrimary }}>
-              No blog available, Please select another category!
-            </p>
+    <ul className="articles">
+      {posts.map((post) => (
+        <li className="article" key={post.slug}>
+          <GatsbyImage
+            className="article__image"
+            image={post.heroImage.gatsbyImage}
+            alt=""
+          />
+          <div className="article__text">
+            <h2>
+              <Link to={`/blog/${post.slug}/`}>{post.title}</Link>
+            </h2>
+            {post.description && renderRichText(post.description)}
+            <time dateTime={post.publishDate}>
+              {formatDate(post.publishDate)}
+            </time>
           </div>
-        )}
-        {posts.map((post) => {
-          return (
-            <div
-              className="article"
-              style={{ backgroundColor: `${primary}a1` }}
-              key={post.slug}
-            >
-              <Link to={`/blog/${post.slug}`}>
-                <GatsbyImage
-                  className="br-1"
-                  alt=""
-                  image={post.heroImage.gatsbyImage}
-                />
-                <h2 style={{ color: oppositeSecondary }}>{post.title}</h2>
-
-                <div
-                  className="article-description"
-                  style={{ color: oppositeSecondary }}
-                >
-                  {post.description?.raw && renderRichText(post.description)}
-                </div>
-                <div style={{ color: oppositeSecondary }}>
-                  <small className="meta">{post.publishDate}</small>
-                </div>
-              </Link>
-            </div>
-          );
-        })}
-      </div>
-    </div>
+        </li>
+      ))}
+    </ul>
   );
 };
 

@@ -1,0 +1,113 @@
+@use 'tokens' as *;
+
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  padding: 20px 0;
+  // Stretches the background to the window edges.
+  box-shadow: 0 0 0 100vmax var(--page);
+  background: var(--page);
+  clip-path: inset(0 -100vmax);
+
+  &__name {
+    margin-right: auto;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 44px;
+    text-decoration: none;
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 28px;
+  }
+
+  &__link {
+    font-weight: 600;
+    line-height: 44px;
+    text-decoration: none;
+  }
+
+  @media (max-width: $phone) {
+    position: static;
+    column-gap: 12px;
+
+    &__nav {
+      flex-basis: 100%;
+      gap: 0 24px;
+      order: 3;
+    }
+
+    .button {
+      padding: 0 18px;
+    }
+  }
+}
+
+.footer {
+  background: var(--ink);
+  color: var(--white);
+
+  a:not(.button) {
+    line-height: 44px;
+  }
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 28px;
+    max-width: 1200px;
+    box-sizing: content-box;
+    margin: 0 auto;
+    padding: 28px 24px;
+    font-size: 16px;
+    line-height: 44px;
+
+    &--closing {
+      align-items: center;
+      gap: 28px 48px;
+      padding: 72px 24px;
+      font-size: 18px;
+
+      a:not(.button) {
+        font-weight: 700;
+        text-underline-offset: 5px;
+      }
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+  }
+}
+
+.not-found {
+  display: flex;
+  min-height: 60vh;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  padding: 56px 0;
+
+  h1 {
+    font-size: clamp(42px, 7vw, 90px);
+  }
+}

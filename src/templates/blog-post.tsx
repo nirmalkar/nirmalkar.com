@@ -1,166 +1,144 @@
 import { documentToPlainTextString } from '@contentful/rich-text-plain-text-renderer';
 import { BLOCKS, MARKS } from '@contentful/rich-text-types';
+import type { Block, Inline, Text } from '@contentful/rich-text-types';
 import { Link, graphql } from 'gatsby';
-import type { PageProps } from 'gatsby';
+import type { HeadProps, PageProps } from 'gatsby';
 import { GatsbyImage } from 'gatsby-plugin-image';
-import type {
-  ContentfulRichTextGatsbyReference,
-  RenderRichTextData,
-} from 'gatsby-source-contentful/rich-text';
 import { renderRichText } from 'gatsby-source-contentful/rich-text';
-import Prism from 'prismjs';
-import React, { useEffect, useState, useContext } from 'react';
+import React from 'react';
+import type { FC, ReactNode } from 'react';
 import readingTime from 'reading-time';
+import CodeSnippet from '../components/CodeSnippet';
+import Footer from '../components/Footer';
+import Header from '../components/Header';
+import Seo from '../components/Seo';
+import type { BlogPostData } from '../types/posts';
+import { formatDate } from '../utils/formatDate';
 
-import CopyToClipboardButton from '../components/CopyToClipboardButton';
-import Layout from '../components/layout';
-import Seo from '../components/seo';
-import { ThemeContext } from '../context/themeProvider';
-import type { BlogPostQuery } from '../types/posts';
+const plainText = (text: { raw?: string | null } | null) =>
+  documentToPlainTextString(JSON.parse(text?.raw ?? '{}'));
 
-type DataProps = PageProps<BlogPostQuery>;
+type Child = Block | Inline | Text;
 
-const BlogPostTemplate: React.FC<DataProps> = ({ data }) => {
-  const { theme } = useContext(ThemeContext);
-  const { primary, oppositeSecondary } = theme.colors;
+const isCode = (child: Child): child is Text =>
+  child.nodeType === 'text' &&
+  (child as Text).marks.some(({ type }) => type === MARKS.CODE);
 
-  const post = data.contentfulBlogPost;
-  const previous = data.previous;
-  const next = data.next;
+const hasWords = (child: Child) =>
+  child.nodeType !== 'text' || (child as Text).value.trim() !== '';
 
-  const descriptionText = documentToPlainTextString(
-    JSON.parse(post.description.raw ?? '{}'),
+// Code with more of the sentence after it stays in the line. Commands and
+// longer samples get their own block with a copy button.
+const isSentence = (content: Child[]) => {
+  const firstCode = content.findIndex(isCode);
+  return (
+    !content.some((child) => isCode(child) && child.value.includes('\n')) &&
+    content.slice(firstCode).some((child) => !isCode(child) && hasWords(child))
   );
-  const bodyText = documentToPlainTextString(JSON.parse(post.body.raw ?? '{}'));
-  const { minutes: timeToRead } = readingTime(bodyText);
+};
 
-  useEffect(() => {
-    Prism.highlightAll();
-  }, []);
-
-  const [copied, setCopied] = useState(false);
-  const handleCopy = () => {
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1000);
-  };
-
-  const options = {
-    renderMark: {
-      [MARKS.CODE]: (text: React.ReactNode) => (
-        <div className="relative">
-          <CopyToClipboardButton
-            text={typeof text === 'string' ? text : ''}
-            onCopy={handleCopy}
-            copying={copied}
-            theme={theme}
-          />
+const options = {
+  renderNode: {
+    [BLOCKS.PARAGRAPH]: (node: Block | Inline, children: ReactNode) => {
+      const content = node.content as Child[];
+      if (!content.some(isCode) || isSentence(content)) {
+        return <p>{children}</p>;
+      }
+      // HTML doesn't allow a code block inside a paragraph.
+      const rendered = children as ReactNode[];
+      return (
+        <div className="post__paragraph">
+          {content.map((child, index) =>
+            isCode(child) ? (
+              <CodeSnippet key={index} code={child.value} />
+            ) : (
+              rendered[index]
+            ),
+          )}
         </div>
-      ),
+      );
     },
-    renderNode: {
-      [BLOCKS.PARAGRAPH]: (_node: any, children: React.ReactNode) => (
-        <p className="mb-4 leading-relaxed">{children}</p>
-      ),
-    },
-  };
+  },
+};
 
-  const richTextBody =
-    post.body as RenderRichTextData<ContentfulRichTextGatsbyReference>;
+const BlogPostTemplate: FC<PageProps<BlogPostData>> = ({ data }) => {
+  const { post, previous, next } = data;
+  const minutes = Math.ceil(readingTime(plainText(post.body)).minutes);
 
   return (
-    <Layout>
-      <Seo
-        title={post.title}
-        description={descriptionText}
-        image={`http:${post.heroImage.resize.src}`}
-      />
-
-      <div
-        className="blog-layout container mx-auto px-4 py-8"
-        style={{ backgroundColor: `${primary}a1` }}
-      >
-        <header className="mb-8 text-center text-oppositeSecondary">
-          {post.heroImage.gatsbyImage && (
-            <div className="blog-image mb-6">
-              <GatsbyImage
-                className="w-full h-96 object-cover rounded-lg shadow-md"
-                alt={post.title}
-                image={post.heroImage.gatsbyImage}
-              />
-            </div>
-          )}
-          <h1
-            className="blog-title mt-4 text-4xl font-bold"
-            style={{ color: oppositeSecondary }}
-          >
-            {post.title}
-          </h1>
-          <div
-            className="blog-meta text-sm mt-2"
-            style={{ color: oppositeSecondary }}
-          >
-            {post.author?.name || 'Anonymous'} &middot;{' '}
-            <time dateTime={post.rawDate}>{post.publishDate}</time> &middot;{' '}
-            {Math.ceil(timeToRead)} min read
-          </div>
-        </header>
-
-        <article
-          className="blog-text prose max-w-none mx-auto"
-          style={{ color: oppositeSecondary }}
-        >
-          {renderRichText(richTextBody, options)}
-
-          {(previous || next) && (
-            <nav className="post-navigation flex justify-between mt-8">
-              {previous ? (
-                <Link
-                  to={`/blog/${previous.slug}`}
-                  rel="prev"
-                  className="text-blue-500 hover:underline"
-                >
-                  ← {previous.title}
-                </Link>
-              ) : (
-                <span />
-              )}
-              {next ? (
-                <Link
-                  to={`/blog/${next.slug}`}
-                  rel="next"
-                  className="text-blue-500 hover:underline"
-                >
-                  {next.title} →
-                </Link>
-              ) : (
-                <span />
-              )}
-            </nav>
-          )}
-        </article>
+    <>
+      <div className="page">
+        <Header />
+        <main className="post">
+          <h1>{post.title}</h1>
+          <p className="post__meta">
+            {post.author?.name && <>{post.author.name} &middot; </>}
+            <time dateTime={post.publishDate}>
+              {formatDate(post.publishDate)}
+            </time>{' '}
+            &middot; {minutes} min read
+          </p>
+          <GatsbyImage
+            className="post__image"
+            image={post.heroImage.gatsbyImage}
+            alt=""
+            loading="eager"
+          />
+          <article className="post__body">
+            {renderRichText(post.body, options)}
+          </article>
+          <nav className="post__nav" aria-label="More posts">
+            {previous && (
+              <Link className="text-link" to={`/blog/${previous.slug}/`}>
+                ← {previous.title}
+              </Link>
+            )}
+            {next && (
+              <Link className="text-link" to={`/blog/${next.slug}/`}>
+                {next.title} →
+              </Link>
+            )}
+            <Link className="text-link" to="/blog/">
+              All posts
+            </Link>
+          </nav>
+        </main>
       </div>
-    </Layout>
+      <Footer />
+    </>
   );
 };
 
 export default BlogPostTemplate;
 
-export const pageQuery = graphql`
+export const Head: FC<HeadProps<BlogPostData>> = ({
+  data: { post },
+  location,
+}) => (
+  <Seo
+    title={`${post.title} | Hemant Nirmalkar`}
+    description={plainText(post.description)}
+    path={location.pathname}
+    image={post.heroImage.resize.src}
+    type="article"
+  />
+);
+
+export const query = graphql`
   query BlogPostBySlug(
     $slug: String!
     $previousPostSlug: String
     $nextPostSlug: String
   ) {
-    contentfulBlogPost(slug: { eq: $slug }) {
+    post: contentfulBlogPost(slug: { eq: $slug }) {
       slug
       title
       author {
         name
       }
-      publishDate(formatString: "MMMM Do, YYYY")
-      rawDate: publishDate
+      publishDate
       heroImage {
-        gatsbyImage(layout: FULL_WIDTH, placeholder: BLURRED, width: 1280)
+        gatsbyImage(layout: CONSTRAINED, width: 1152, placeholder: BLURRED)
         resize(height: 630, width: 1200) {
           src
         }
