@@ -13,14 +13,11 @@ const ProjectGrid: FC<Props> = ({ projects }) => (
       {projects
         .filter(({ featured }) => featured)
         .map((project) => (
-          <article className="project-large" key={project.key}>
-            <ProjectIcon name={project.key} size={152} />
-            <div className="project-large__text">
+          <article className="project project--card" key={project.key}>
+            <ProjectIcon name={project.key} size={112} />
+            <div className="project__text">
               <h2>{project.name}</h2>
               <p>{project.summary}</p>
-              {project.stack && (
-                <p className="project-large__stack">{project.stack}</p>
-              )}
               {project.linkUrl && project.linkText && (
                 <a className="text-link" href={project.linkUrl}>
                   {project.linkText}
@@ -34,11 +31,10 @@ const ProjectGrid: FC<Props> = ({ projects }) => (
       {projects
         .filter(({ featured }) => !featured)
         .map((project) => (
-          <article className="project-small" key={project.key}>
-            <ProjectIcon name={project.key} size={88} />
-            <div className="project-small__text">
+          <article className="project" key={project.key}>
+            <ProjectIcon name={project.key} size={64} />
+            <div className="project__text">
               <h3>{project.name}</h3>
-              <div className="project-small__company">{project.company}</div>
               <p>{project.summary}</p>
             </div>
           </article>
