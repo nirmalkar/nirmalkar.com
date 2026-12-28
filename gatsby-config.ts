@@ -44,6 +44,23 @@ const config: GatsbyConfig = {
     },
     'gatsby-plugin-image',
     'gatsby-plugin-sitemap',
+    {
+      resolve: 'gatsby-plugin-manifest',
+      options: {
+        name: 'Hemant Nirmalkar',
+        short_name: 'Hemant',
+        start_url: '/',
+        background_color: '#f5f3fe',
+        theme_color: '#f5f3fe',
+        // The tab and iPhone icons are linked in gatsby-ssr.js.
+        icons: [
+          { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+        ],
+        legacy: false,
+        theme_color_in_head: false,
+      },
+    },
     'gatsby-plugin-mdx',
     'gatsby-plugin-sharp',
     'gatsby-transformer-sharp',
