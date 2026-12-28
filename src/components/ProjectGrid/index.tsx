@@ -14,7 +14,7 @@ const ProjectGrid: FC<Props> = ({ projects }) => (
         .filter(({ featured }) => featured)
         .map((project) => (
           <article className="project project--card" key={project.key}>
-            <ProjectIcon name={project.key} size={112} />
+            <ProjectIcon name={project.key} size={112} tight />
             <div className="project__text">
               <h2>{project.name}</h2>
               <p>{project.summary}</p>
@@ -32,7 +32,7 @@ const ProjectGrid: FC<Props> = ({ projects }) => (
         .filter(({ featured }) => !featured)
         .map((project) => (
           <article className="project" key={project.key}>
-            <ProjectIcon name={project.key} size={64} />
+            <ProjectIcon name={project.key} size={64} tight />
             <div className="project__text">
               <h3>{project.name}</h3>
               <p>{project.summary}</p>

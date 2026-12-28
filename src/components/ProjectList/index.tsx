@@ -5,7 +5,7 @@ import ProjectIcon from '../ProjectIcon';
 
 interface Props {
   projects: ProjectRef[];
-  // Skill tiles are tinted, so their icons sit on a white backing.
+  // Skill tiles are tinted, so their icons sit on a backing of their own.
   onTint?: boolean;
 }
 
