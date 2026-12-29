@@ -13,8 +13,10 @@ import Seo from '../components/Seo';
 import Skills from '../components/Skills';
 import type { HomePage, Job, Project, SkillGroup } from '../types/content';
 import { withPortraitSizes } from '../utils/portrait';
+import { homeStructuredData } from '../utils/structured-data';
 
 interface Data {
+  site: { siteMetadata: { siteUrl: string } };
   home: HomePage;
   projects: { nodes: Project[] };
   jobs: { nodes: Job[] };
@@ -50,7 +52,9 @@ const IndexPage: FC<PageProps<Data>> = ({
 
 export default IndexPage;
 
-export const Head: FC<HeadProps<Data>> = ({ data: { home } }) => {
+export const Head: FC<HeadProps<Data>> = ({
+  data: { site, home, jobs, skills },
+}) => {
   // The first source is the smallest format, and browsers that can't show it
   // skip the preload.
   const photo = withPortraitSizes(home.portrait.gatsbyImage).images
@@ -58,6 +62,17 @@ export const Head: FC<HeadProps<Data>> = ({ data: { home } }) => {
   return (
     <>
       <Seo title={home.metaTitle} description={home.metaDescription} path="/" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: homeStructuredData({
+            siteUrl: site.siteMetadata.siteUrl,
+            home,
+            jobs: jobs.nodes,
+            skills: skills.nodes,
+          }),
+        }}
+      />
       {photo && (
         <link
           rel="preload"
@@ -74,6 +89,11 @@ export const Head: FC<HeadProps<Data>> = ({ data: { home } }) => {
 
 export const query = graphql`
   query HomePageQuery {
+    site {
+      siteMetadata {
+        siteUrl
+      }
+    }
     home: contentfulHomepage {
       metaTitle
       metaDescription
@@ -90,6 +110,7 @@ export const query = graphql`
         about
       }
       portrait {
+        url
         description
         gatsbyImage(
           layout: CONSTRAINED
