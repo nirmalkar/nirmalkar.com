@@ -51,7 +51,7 @@ export interface HomePage {
   skillsHeading: string;
   aboutHeading: string;
   about: { about: string };
-  portrait: ContentImage;
+  portrait: ContentImage & { url: string };
   facts: { items: Fact[] };
   contactHeading: string;
   contactText: string;
